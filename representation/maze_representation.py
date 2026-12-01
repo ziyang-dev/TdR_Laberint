@@ -37,8 +37,8 @@ def draw_exit(surface, gridSize, gridNumber, *, type="grid"):
         if gridSize>=4:
             pygame.draw.rect(surface,config.Color.background,(1*gridSize,0*gridSize,gridSize,gridSize*0.75))
             pygame.draw.rect(surface,config.Color.background,((gridNumber-2)*gridSize,(gridNumber-0.7)*gridSize,gridSize,gridSize*0.75))
-        pygame.draw.rect(surface,config.Color.star,(1*gridSize,1*gridSize,gridSize,gridSize))
-        pygame.draw.rect(surface,config.Color.exit,((gridNumber-2)*gridSize,(gridNumber-2)*gridSize,gridSize,gridSize))
+        pygame.draw.rect(surface,config.Color.star,(config.start_pos[0]*gridSize,config.start_pos[1]*gridSize,gridSize,gridSize))
+        pygame.draw.rect(surface,config.Color.exit,((gridNumber+config.exit_pos[0])*gridSize,(gridNumber+config.exit_pos[1])*gridSize,gridSize,gridSize))
     elif type=="graph":
         pygame.draw.circle(
             surface, 

@@ -20,7 +20,8 @@ class Color:
 
 random_seed=None
 #experiment_id="E1050000"
-experiment_id="E2050000"
+#experiment_id="E2050000"
+experiment_id="E3040000"
 
 
     #representation
@@ -62,6 +63,7 @@ maze_size_int={
 
 #region SEARCH CONSTANTS
 direction=((1,0), (0,1), (-1,0), (0,-1))
+#direction=((0,-1), (-1,0), (0,1), (1,0))
 start_pos=(1,1)
 exit_pos=(-2,-2)
 #endregion
