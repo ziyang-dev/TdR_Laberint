@@ -1,29 +1,28 @@
 import random
-from config import random_seed
-if random_seed is not None:
-    random.seed(random_seed)
+import config
 from generate.maze_generate import *
 
-dirList=[(1,0),(-1,0),(0,1),(0,-1)]  #crear una lista amb 4 direcció
 
 
 def algorithm_wilson(size):
+    dirList=[(1,0),(-1,0),(0,1),(0,-1)]  #crear una lista amb 4 direcció
+    rng = random.Random(config.random_seed)
     maze=generate_empty_cell_maze(size)  #generar un laberint cel·la vacis
     #buscar una cel·la a l'azar per comenzar, guardar la posició i visitarla
     unvisited_list=[]
     for y in range(size):
         for x in range(size):
             unvisited_list.append((x,y))
-    pos=(random.choice(unvisited_list)) #init pos finalized
+    pos=(rng.choice(unvisited_list)) #init pos finalized
     maze[pos[1]][pos[0]].visited=True
     unvisited_list.remove(pos)
     pos_list_walk=[]  #crear una lista per guardar el stack
     while unvisited_list:  #repetir fins que no quedi cap casellela sense visitar
         if not pos_list_walk:
-            pos=random.choice(unvisited_list)
+            pos=rng.choice(unvisited_list)
             pos_list_walk.append(pos)
             continue  #este continue solo sirve para mellorar la animació, no serveix per res més
-        dir=random.choice(dirList)
+        dir=rng.choice(dirList)
         if pos[0]+dir[0] < 0 or pos[0]+dir[0] >= size or pos[1]+dir[1] < 0 or pos[1]+dir[1] >= size:  #evitar que vagi fora del laberint
             continue
         pos=(pos[0]+dir[0],pos[1]+dir[1])
@@ -47,13 +46,15 @@ def algorithm_wilson(size):
     return maze
 
 def animation_wilson(size):
+    dirList=[(1,0),(-1,0),(0,1),(0,-1)]  #crear una lista amb 4 direcció
+    rng = random.Random(config.random_seed)
     maze=generate_empty_cell_maze(size)  #generar un laberint cel·la vacis
     #buscar una cel·la a l'azar per comenzar, guardar la posició i visitarla
     unvisited_list=[]
     for y in range(size):
         for x in range(size):
             unvisited_list.append((x,y))
-    pos=(random.choice(unvisited_list)) #init pos finalized
+    pos=(rng.choice(unvisited_list)) #init pos finalized
     pos_init=pos
     maze[pos[1]][pos[0]].visited=True
     unvisited_list.remove(pos)
@@ -63,10 +64,10 @@ def animation_wilson(size):
     yield new_maze
     while unvisited_list:  #repetir fins que no quedi cap casellela sense visitar
         if not pos_list_walk:
-            pos=random.choice(unvisited_list)
+            pos=rng.choice(unvisited_list)
             pos_list_walk.append(pos)
             continue  #este continue solo sirve para mellorar la animació, no serveix per res més
-        dir=random.choice(dirList)
+        dir=rng.choice(dirList)
         if pos[0]+dir[0] < 0 or pos[0]+dir[0] >= size or pos[1]+dir[1] < 0 or pos[1]+dir[1] >= size:  #evitar que vagi fora del laberint
             continue
         pos=(pos[0]+dir[0],pos[1]+dir[1])

@@ -3,7 +3,7 @@ import config
 from representation.maze_representation import drawGrid, drawAuxiliaryLines, add_list_to_maze, draw_exit
 from data_manager import load_maze
 
-def animate_maze_generation(gen, n):
+def animate_maze_generation(gen, n=None):
     maze=next(gen)
     finised=False
     def animate_next():
@@ -446,7 +446,7 @@ def draw_debug_panel2(screen, info, panel_x, panel_width, window_height):
         screen.blit(text, (panel_x + 30, y))
         y += 27
 
-def animate_maze_research(gen, n):
+def animate_maze_research(gen, n=None):
     maze, debug_info=next(gen)
     finised=False
     def animate_next():

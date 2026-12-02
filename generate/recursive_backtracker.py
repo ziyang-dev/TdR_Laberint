@@ -1,19 +1,18 @@
 import random
-from config import random_seed
-if random_seed is not None:
-    random.seed(random_seed)
+import config
 from generate.maze_generate import *
 
-dirList=[(1,0),(-1,0),(0,1),(0,-1)]  #crear una lista amb 4 direcció
 
 def algorithm_recursive_backtracker(size):
+    dirList=[(1,0),(-1,0),(0,1),(0,-1)]  #crear una lista amb 4 direcció
+    rng = random.Random(config.random_seed)
     maze=generate_empty_cell_maze(size)  #generar un laberint cel·la vacis
     #buscar una cel·la a l'azar per comenzar, guardar la posició i visitarla
-    pos=(random.randint(0,size-1),random.randint(0,size-1))
+    pos=(rng.randint(0,size-1),rng.randint(0,size-1))
     maze[pos[1]][pos[0]].visited=True
     pos_list=[pos]  #crear una lista per guardar el stack
     while pos_list!=[]:  #repetir fins que no quedi cap casellela sense visitar
-        random.shuffle(dirList) #reordenar la lista de direcció aleatoriament
+        rng.shuffle(dirList) #reordenar la lista de direcció aleatoriament
         for dir in dirList:  #anar provant de la lista de driecció si son posibles les direccións
             x,y=pos
             d1,d2=dir
@@ -35,9 +34,11 @@ def algorithm_recursive_backtracker(size):
 
 
 def animation_recursive_backtracker(size):
+    dirList=[(1,0),(-1,0),(0,1),(0,-1)]  #crear una lista amb 4 direcció
+    rng = random.Random(config.random_seed)
     maze=generate_empty_cell_maze(size)  #generar un laberint cel·la vacis
     #buscar una cel·la a l'azar per comenzar, guardar la posició i visitarla
-    pos=(random.randint(0,size-1),random.randint(0,size-1))
+    pos=(rng.randint(0,size-1),rng.randint(0,size-1))
     maze[pos[1]][pos[0]].visited=True
     pos_list=[pos]  #crear una lista per guardar el stack
     pos_init=pos
@@ -45,7 +46,7 @@ def animation_recursive_backtracker(size):
     new_maze[pos_init[1]*2+1][pos_init[0]*2+1]=4 #marcar el punt d'origen (no serveix per a res...)
     yield new_maze
     while pos_list!=[]:  #repetir fins que no quedi cap casellela sense visitar
-        random.shuffle(dirList) #reordenar la lista de direcció aleatoriament
+        rng.shuffle(dirList) #reordenar la lista de direcció aleatoriament
         for dir in dirList:  #anar provant de la lista de driecció si son posibles les direccións
             x,y=pos
             d1,d2=dir

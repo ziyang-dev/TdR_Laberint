@@ -19,9 +19,10 @@ class Color:
 #region CONSTANTS
 
 random_seed=None
+experiment_id="E0000000"
 #experiment_id="E1050000"
 #experiment_id="E2050000"
-experiment_id="E3040000"
+#experiment_id="E3040000"
 
 
     #representation
@@ -31,7 +32,7 @@ windows_size=600 # tamany de la pantalla, quadrat
 debug_label_panel_width = 700
 
 with_auxiliary_line=False
-with_debug_panel=True
+with_debug_panel=False
 
 animation_type="click"  #["off","click","auto"]
 
@@ -42,8 +43,8 @@ debug_stack_max_value=29
 
 
     # save image?
-close_chart_fig=True
-save_chart_info_and_image=True
+close_chart_fig=False
+save_chart_info_and_image=False
 save_maze_image=False
 
 #endregion
@@ -150,9 +151,11 @@ chart_info_path=f"{DATA_DIR}/{experiment_id[0:2]}/chart"
 
 #region SQLite3
 import sqlite3
-
-connection=sqlite3.connect(runsSQL_path)
-connection.row_factory = sqlite3.Row
+if experiment_id != "E0000000":
+    connection=sqlite3.connect(runsSQL_path)
+    connection.row_factory = sqlite3.Row
+else:
+    connection=None
 #endregion
 
 #region CHART DICT

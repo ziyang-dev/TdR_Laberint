@@ -1,7 +1,5 @@
 import random
 import config
-if config.random_seed is not None:
-    random.seed(config.random_seed)
 import copy
 from generate.maze_generate import *
 from generate.wilson_algorithm import algorithm_wilson
@@ -9,6 +7,7 @@ from research.A_star import algorithm_A_star
 direction=config.direction
 
 def braid_maze_break_wall_method(size):
+    rng = random.Random(config.random_seed)
     maze=algorithm_wilson(size)
     size=size*2+1
     for y0 in range(1,size-1,2):
@@ -24,7 +23,7 @@ def braid_maze_break_wall_method(size):
                 if counter==2:
                     break
             else:
-                random.shuffle(pos_list)
+                rng.shuffle(pos_list)
                 for x, y in pos_list:
                     if 0<x<size-1 and 0<y<size-1:
                         maze[y][x]=0
@@ -43,6 +42,7 @@ def will_dead_end(maze, x, y):  # Retorna True si convertir aquesta posició en 
             pass
     return False
 def braid_maze_generate_wall_method(size):
+    rng = random.Random(config.random_seed)
     maze=generate_empty_cell_maze(size,-1)  # -1 és usat com un variable extra, en aquest cas, un tipus de camí no visidada
     generate_maze_border(maze)
     maze=cell_to_grid(maze)  #treballem en una graella decaselles
@@ -57,7 +57,7 @@ def braid_maze_generate_wall_method(size):
                 else:
                     pos_list.append((x,y))
             else:  # si és que sí, li dona una paret si és possible
-                random.shuffle(pos_list)
+                rng.shuffle(pos_list)
                 for pos in pos_list:
                     x,y=pos
                     if not (will_dead_end(maze,x+y-y0,y+x-x0) or will_dead_end(maze,x+y0-y,y+x0-x)):
@@ -68,7 +68,7 @@ def braid_maze_generate_wall_method(size):
         for x0 in range(1,size-1):
             if maze[y0][x0]==-1:
                 pos_list.append((x0,y0))
-    random.shuffle(pos_list)
+    rng.shuffle(pos_list)
     for pos in pos_list:  #per cada casella amb valor -1 prova de convertirlo en paret o camí
         x,y=pos
         is_able=True
@@ -88,6 +88,7 @@ def braid_maze_generate_wall_method(size):
     return maze
 
 def animation_braid_maze_break_wall_method(size):
+    rng = random.Random(config.random_seed)
     maze=algorithm_wilson(size)
     yield maze
     size=size*2+1
@@ -107,7 +108,7 @@ def animation_braid_maze_break_wall_method(size):
                 if counter==2:
                     break
             else:
-                random.shuffle(pos_list)
+                rng.shuffle(pos_list)
                 for x, y in pos_list:
                     if 0<x<size-1 and 0<y<size-1:
                         maze[y][x]=0
@@ -116,6 +117,7 @@ def animation_braid_maze_break_wall_method(size):
     yield new_maze
 
 def animation_braid_maze_generate_wall_method(size):
+    rng = random.Random(config.random_seed)
     maze=generate_empty_cell_maze(size,5)  # -1 és usat com un variable extra, en aquest cas, un tipus de camí no visidada
     generate_maze_border(maze)
     maze=cell_to_grid(maze)  #treballem en una graella decaselles
@@ -134,7 +136,7 @@ def animation_braid_maze_generate_wall_method(size):
                 else:
                     pos_list.append((x,y))
             else:  # si és que sí, li dona una paret si és possible
-                random.shuffle(pos_list)
+                rng.shuffle(pos_list)
                 for pos in pos_list:
                     x,y=pos
                     if not (will_dead_end(maze,x+y-y0,y+x-x0) or will_dead_end(maze,x+y0-y,y+x0-x)):
@@ -145,7 +147,7 @@ def animation_braid_maze_generate_wall_method(size):
         for x0 in range(1,size-1):
             if maze[y0][x0]==5:
                 pos_list.append((x0,y0))
-    random.shuffle(pos_list)
+    rng.shuffle(pos_list)
     for pos in pos_list:  #per cada casella amb valor -1 prova de convertirlo en paret o camí
         x,y=pos
         is_able=True

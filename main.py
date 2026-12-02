@@ -159,3 +159,4 @@ chart_1gen1sol1size1info_runs(id_list,"execution_time", lst=lst)'''
 # execution_time, memory_peak, vertices_explored,movement_steps,is_optimal
 #def translate_title(chart_type, *, info=None, gen=None, sol=None, size=None, extra=None):
 #print("Done")
+#import app
