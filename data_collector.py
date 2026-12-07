@@ -107,10 +107,10 @@ def collect_data_return_info(maze, search):
     return [is_solved, execution_time, len_explored_node, memory_peak, movement_steps, is_optimal, optimal_path_lenght]
 def repeat_collection(id_list, search, times=1):  #els id tenen que ser del mateix category i size (encluint stard and end id)
     for _ in range(10):
-        maze, optimal_path_lenght= load_maze("M1300001")
-        path, list_explored_node = algorithm_DFS(copy.deepcopy(maze),config.start_pos, config.exit_pos, config.direction)
-        path, list_explored_node = algorithm_BFS(copy.deepcopy(maze),config.start_pos, config.exit_pos, config.direction)
-        path, list_explored_node = algorithm_A_star(copy.deepcopy(maze),config.start_pos, config.exit_pos, config.direction)
+        maze, optimal_path_lenght= load_maze("M3300001")
+        path, list_explored_node = algorithm_DFS(copy.deepcopy(maze),(1,1), (-2,-2), config.direction)
+        path, list_explored_node = algorithm_BFS(copy.deepcopy(maze),(1,1), (-2,-2), config.direction)
+        path, list_explored_node = algorithm_A_star(copy.deepcopy(maze),(1,1), (-2,-2), config.direction)
     for _ in range(times):
         for maze_id in id_list:
             if search=="all":

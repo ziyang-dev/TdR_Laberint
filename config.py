@@ -19,14 +19,25 @@ class Color:
 #region CONSTANTS
 
 random_seed=None
+'''E0:  app
+E1:     normal size 1-5
+E2:     noraml size 6
+E3:     direction_order_inverted
+E4:     start_center        #lst=['k',5,9,19,39,79]
+E5:     exit_center         #lst=['k',-6,-10,-20,-40,-80]
+E6:     invers_binary_tree  s_list=['k',9,19,39,79,159]     e_list=['k',-10,-20,-40,-80,-160]
+'''
 experiment_id="E0000000"
 #experiment_id="E1050000"
 #experiment_id="E2050000"
 #experiment_id="E3040000"
+#experiment_id="E4040000"
+#experiment_id="E5040000"
+#experiment_id="E6040000"
 
 
     #representation
-windowsCaptionText="Debug"  #Nom de finestres
+windowsCaptionText="Visualitzador de Laberints"  #Nom de finestres
 
 windows_size=600 # tamany de la pantalla, quadrat
 debug_label_panel_width = 700
@@ -169,6 +180,7 @@ dict_chart_type = {
     "bar": "Anàlisi",
     "pie": "Distribució percentual del nombre de moviments de les solucions trobades",
     "ver_time": "Relació entre el nombre de les caselles explorades",
+    "3ver_time": "Relació entre el nombre de les caselles explorades",
     "5_size": "Influència de la mida del laberint en"
 }
 
@@ -181,6 +193,7 @@ dict_chart_type_types={
     "bar": "info",
     "pie": "no info",
     "ver_time": "no info",
+    "3ver_time": "no info",
     "5_size": "en"
 }
 

@@ -366,6 +366,89 @@ def chart_1gen1sol1size2info_ver_time(runs_id_list,  *, lst):
     save_fig_and_close(fig, "ver_time", filename)
     plt.show()
 
+def chart_1gen3sol1size2info_ver_time(runs_id_list, *, lst):
+    filename, title=lst
+
+    maze_dict=divide_by_category(runs_id_list,"solver_algorithm","run_id")
+    for key,valor in maze_dict.items():
+        maze_dict[key]=divide_by_category(valor,"maze_id","vertices_explored","execution_time")
+        mean_dict_inplace(maze_dict[key])
+
+    vertices_explored_list = {}
+    execution_time_list = {}
+
+    for solver in ["DFS", "BFS", "A_star"]:
+        vertices_explored_list[solver] = []
+        execution_time_list[solver] = []
+
+        for value in maze_dict[solver].values():
+            vertices_explored_list[solver].append(value[0])
+            execution_time_list[solver].append(value[1])
+
+    fig, ax = plt.subplots()
+
+    ax.set_xlabel(f"Caselles explorades (casella/es) ({len(runs_id_list)} runs)")
+    ax.set_ylabel("Temps d'execució (ms)")
+    ax.set_title(title)
+
+    ax.set_ylim(
+        bottom=0,
+        top=max(
+            max(execution_time_list["DFS"]),
+            max(execution_time_list["BFS"]),
+            max(execution_time_list["A_star"])
+        ) * 1.1
+    )
+
+    for solver, color in zip(["DFS", "BFS", "A_star"], ["C0", "C1", "C2"]):
+
+        result = lowess(
+            execution_time_list[solver],
+            vertices_explored_list[solver],
+            frac=0.6
+        )
+
+        x_smooth = result[:, 0]
+        y_smooth = result[:, 1]
+
+        ax.scatter(
+            vertices_explored_list[solver],
+            execution_time_list[solver],
+            color=color,
+            label=solver
+        )
+
+        ax.plot(
+            x_smooth,
+            y_smooth,
+            color=color
+        )
+
+    draw_grid(ax)
+    ax.legend()
+
+    plt.tight_layout()
+
+    result_dict = merge_dict(
+        maze_dict["DFS"],
+        maze_dict["BFS"],
+        maze_dict["A_star"]
+    )
+
+    save_dict_to_csv(
+        ["Maze_ID",
+         "DFS-vertices_explored", "DFS-execution_time",
+         "BFS-vertices_explored", "BFS-execution_time",
+         "A_star-vertices_explored", "A_star-execution_time"],
+        result_dict,
+        "3ver_time",
+        filename,
+        extra=f"Collection time: {len(runs_id_list)} runs."
+    )
+
+    save_fig_and_close(fig, "3ver_time", filename)
+    plt.show()
+
 def chart_1gen3sol5size1info_oldV(runs_id_list, info_type, *, title):
     raise Exception ("This is just a old version, you shouldn't use it :)")
     maze_dict=divide_by_category(runs_id_list,"solver_algorithm","run_id")

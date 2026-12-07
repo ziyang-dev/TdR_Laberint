@@ -30,7 +30,7 @@ def algorithm_BFS(maze,start_pos, exit_pos, direction):
                     while i>=0:
                         appendleft(queue[i])
                         i=parent[i]
-                    return list(stack), index+1
+                    return list(stack), index+2
         index+=1
     return [], index
 
@@ -85,6 +85,7 @@ def animation_BFS(maze,start_pos, exit_pos, direction):
                 parent_append(index)
                 queue_len+=1
                 if x==exit_pos_x and y==exit_pos_y:
+                    index+=1
                     stack=deque()
                     appendleft=stack.appendleft
                     i=queue_len-1
@@ -122,7 +123,7 @@ def animation_BFS(maze,start_pos, exit_pos, direction):
         index+=1
     debug_info = [
         ("Posició actual", "---"),
-        ("Nodes explorats", str(index+1)),
+        ("Nodes explorats", str(index)),
         ("Estat", "Sense solució"),
         ("Cua", queue_display),
         ("Índex de casella pare", parent_display),

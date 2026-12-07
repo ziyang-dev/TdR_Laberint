@@ -33,7 +33,7 @@ def execut():
             match generator_algorithm_value:
                 case "Recursive Backtracker":
                     gen=animation_recursive_backtracker(size_value)
-                case "Algorisme Prim":
+                case "Algorisme de Prim	":
                     gen=animation_prim(size_value)
                 case "Binary Tree":
                     gen=animation_binary_tree(size_value)
@@ -41,13 +41,13 @@ def execut():
                     gen=animation_sidewinder(size_value)
                 case "Recursive Division":
                     gen=animation_recursive_division(size_value)
-                case "Algorismes Wilson":
+                case "Algorisme de Wilson":
                     gen=animation_wilson(size_value)
                 case "Brain maze amb mètode de destrucció":
                     gen=animation_braid_maze_break_wall_method(size_value)
                 case "Brain maze amb mètode de generació":
                     gen=animation_braid_maze_generate_wall_method(size_value)
-                case "Maze sense solució":
+                case "Laberint sense solució":
                     gen=animation_unsolvablem_maze(size_value)
             animate_maze_generation(gen)
         else:
@@ -55,7 +55,7 @@ def execut():
             match generator_algorithm_value:
                 case "Recursive Backtracker":
                     maze=algorithm_recursive_backtracker(size_value)
-                case "Algorisme Prim":
+                case "Algorisme de Prim	":
                     maze=algorithm_prim(size_value)
                 case "Binary Tree":
                     maze=algorithm_binary_tree(size_value)
@@ -63,21 +63,21 @@ def execut():
                     maze=algorithm_sidewinder(size_value)
                 case "Recursive Division":
                     maze=algorithm_recursive_division(size_value)
-                case "Algorismes Wilson":
+                case "Algorisme de Wilson":
                     maze=algorithm_wilson(size_value)
                 case "Brain maze amb mètode de destrucció":
                     maze=braid_maze_break_wall_method(size_value)
                 case "Brain maze amb mètode de generació":
                     maze=braid_maze_generate_wall_method(size_value)
-                case "Maze sense solució":
+                case "Laberint sense solució":
                     maze=unsolvablem_maze(size_value)
             if colect_info_value:
                 is_solved, execution_time, len_explored_node, memory_peak, movement_steps, is_optimal, optimal_path_lenght=collect_data_return_info(maze, solver_algorithm_value)
                 if is_solved:
-                    lable=f"Temps d'execució: {execution_time} ms\nPick de memoria: {memory_peak} MiB\nCaselles explorades: {len_explored_node} caselles\nMida del camí final: {movement_steps} caselles\nÉs óptim?: {"Sí" if bool(is_optimal) else f"No, amb {(1-len_explored_node/optimal_path_lenght)}% de caselles més"}"
+                    lable=f"Temps d'execució: {execution_time} ms\nPic de memòria: {memory_peak} MiB\nCaselles explorades: {len_explored_node} caselles\nLongitud del camí final: {movement_steps} caselles\nÉs òptim?: {"Sí" if bool(is_optimal) else f"No, amb {(1-len_explored_node/optimal_path_lenght)}% de caselles més"}"
                     print(bool(is_optimal))
                 else:
-                    lable=f"No s'ha trobat la sortida\nTemps d'execució: {execution_time} ms\nPick de memoria: {memory_peak} MiB\nCaselles explorades: {len_explored_node} caselles"
+                    lable=f"No s'ha trobat la sortida\nTemps d'execució: {execution_time} ms\nPic de memòria: {memory_peak} MiB\nCaselles explorades: {len_explored_node} caselles"
                 output_info = ctk.CTkLabel(
                     app,
                     text=lable
@@ -116,6 +116,7 @@ from data_collector import collect_data_return_info
 import customtkinter as ctk
 
 app = ctk.CTk()
+app.title("TdR_Laberint - Maze Generation & Search")
 app.geometry("400x600")
 
 #Constants
@@ -125,7 +126,7 @@ output_info = ctk.CTkLabel(
 )
 error_output = ctk.CTkLabel(
     app,
-    text="Error en input"
+    text="Error en l'entrada"
 )
 
 title = ctk.CTkLabel(
@@ -140,7 +141,7 @@ title = ctk.CTkLabel(
 )
 solver_label = ctk.CTkLabel(
     app,
-    text="En cas resolució:"
+    text="En cas de resolució:"
 )
 random_seed = ctk.CTkEntry(
     app,
@@ -155,7 +156,7 @@ maze_mode = ctk.CTkOptionMenu(
 size = ctk.CTkEntry(
     app,
     width=280,
-    placeholder_text="Mida de laberint ( nombre enter entre [5,100] )"
+    placeholder_text="Mida del laberint ( nombre enter entre [5,100] )"
 )
 animation_type = ctk.CTkOptionMenu(
     app,
@@ -165,7 +166,7 @@ animation_type = ctk.CTkOptionMenu(
 generator_algorithm = ctk.CTkOptionMenu(
     app,
     width=280,
-    values=["Recursive Backtracker", "Algorisme Prim", "Binary Tree", "Sidewinder", "Recursive Division", "Algorismes Wilson", "Brain maze amb mètode de destrucció", "Brain maze amb mètode de generació", "Maze sense solució"]
+    values=["Recursive Backtracker", "Algorisme de Prim	", "Binary Tree", "Sidewinder", "Recursive Division", "Algorisme de Wilson", "Brain maze amb mètode de destrucció", "Brain maze amb mètode de generació", "Laberint sense solució"]
 )
 solver_algorithm = ctk.CTkOptionMenu(
     app,
@@ -174,13 +175,13 @@ solver_algorithm = ctk.CTkOptionMenu(
 )
 with_label = ctk.CTkCheckBox(
     app,
-    width=320,
-    text="Mostrar col·lecció de dades en la cerca de sortida"
+    width=300,
+    text="Mostrar les dades de la cerca de la sortida"
 )
 colect_info = ctk.CTkCheckBox(
     app,
-    width=320,
-    text="Mostrar col·lecció de dades real"
+    width=300,
+    text="Mostrar les dades de l'execució real"
 )
 
 button = ctk.CTkButton(
